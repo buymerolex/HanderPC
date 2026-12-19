@@ -1,0 +1,50 @@
+{
+  "name": "hander",
+  "version": "3.0.0",
+  "description": "Online and offline novel reader with text-to-speech",
+  "main": "main.js",
+  "author": "Hander",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "fflate": "^0.8.2",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.handerapp.hander",
+    "productName": "Hander",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "providers.js",
+      "epub.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "!assets/fonts/*.txt",
+      "!node_modules/pdfjs-dist/web/**",
+      "!node_modules/pdfjs-dist/build/**",
+      "!node_modules/pdfjs-dist/legacy/web/**",
+      "!node_modules/pdfjs-dist/types/**"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "assets/icon.ico",
+      "artifactName": "Hander.exe"
+    },
+    "portable": {
+      "artifactName": "Hander.exe"
+    }
+  }
+}

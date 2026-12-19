@@ -1,0 +1,7 @@
+Optional but recommended (free, open licence, from fonts.google.com):
+
+  Cinzel          -> save the variable font as  Cinzel.ttf
+  EB Garamond     -> save the variable font as  EBGaramond.ttf
+
+Both go in this folder. Without them the app falls back to
+Palatino Linotype / Georgia, which still works.

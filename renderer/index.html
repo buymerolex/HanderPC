@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hander</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="titlebar">
+    <button class="brand-btn" id="nav-home" title="Home">
+      <img src="../assets/logo.png" alt=""><span>HANDER</span>
+    </button>
+    <nav id="nav">
+      <button class="nav-btn" data-nav="offline" title="Offline library"><span data-icon="wifiOff"></span></button>
+      <button class="nav-btn" data-nav="libraries" title="Online novels" style="width:86px">Online</button>
+      <button class="nav-btn" data-nav="settings" title="Settings"><span data-icon="settings"></span></button>
+    </nav>
+  </div>
+
+  <main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view active">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div id="continue"></div>
+          <div class="cols">
+            <section class="col">
+              <h3>Recents</h3>
+              <div id="recents" class="list"></div>
+            </section>
+            <section class="col">
+              <h3>Favorites</h3>
+              <div id="favorites" class="list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFFLINE ============ -->
+    <section id="view-offline" class="view">
+      <header class="lib-head">
+        <div class="page-title">
+          <h1>Offline</h1>
+          <p>Your PDF novels. No internet needed.</p>
+        </div>
+        <div class="lib-tools">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="search" type="text" placeholder="Search your library" spellcheck="false" autocomplete="off">
+          </label>
+          <button class="btn" id="btn-folder"><span data-icon="folder"></span><span id="folder-name">Choose folder</span></button>
+        </div>
+      </header>
+
+      <div id="lib-empty" class="empty">
+        <img src="../assets/logo.png" alt="">
+        <h2>Pick your novels folder.</h2>
+        <p>Choose the folder where your PDF novels live.<br>Everything stays on this computer.</p>
+        <button class="btn primary" id="btn-choose">Choose folder</button>
+      </div>
+
+      <div id="lib-scroll" class="lib-scroll hidden">
+        <div id="lib-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="view-libraries" class="view"></section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view">
+      <div class="page-scroll">
+        <div class="set-head">
+          <button class="icon-btn" id="settings-back" title="Back"><span data-icon="back"></span></button>
+          <div class="page-title"><h1>Settings</h1></div>
+        </div>
+        <div class="settings-body">
+          <section>
+            <h3>Text size</h3>
+            <div class="row">
+              <input type="range" id="fs-range" min="16" max="36" step="1">
+              <span id="fs-val" class="val"></span>
+            </div>
+          </section>
+          <section>
+            <h3>Typeface</h3>
+            <div class="seg" id="font-seg">
+              <button data-font="garamond">Garamond</button>
+              <button data-font="georgia">Georgia</button>
+              <button data-font="clean">Clean</button>
+            </div>
+            <div class="preview">The lantern swung once, twice, and the corridor ahead swallowed its light.</div>
+          </section>
+          <section>
+            <h3>Voice</h3>
+            <div id="voice-list" class="voice-list"></div>
+            <p class="note">Voices come from Windows (Settings → Time &amp; Language → Speech). Windows does not expose a pitch control, so speed is adjusted from the player.</p>
+          </section>
+          <section>
+            <h3>Offline library</h3>
+            <div class="set-card folder-row">
+              <span id="set-folder"></span>
+              <button class="btn" id="set-folder-btn">Change</button>
+            </div>
+          </section>
+          <section>
+            <h3>History</h3>
+            <div class="set-card folder-row">
+              <span class="grow">Clear the Recents list on Home. Your favorites and reading progress are kept.</span>
+              <button class="btn" id="clear-recents">Clear</button>
+            </div>
+          </section>
+          <section>
+            <h3>About</h3>
+            <p class="note">Hander 3.0 · build 1. Dark mode only, by design.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ READER ============ -->
+    <section id="view-reader" class="view">
+      <header class="rd-head">
+        <button class="icon-btn" id="btn-back" title="Back (Esc)"><span data-icon="back"></span></button>
+        <div class="rd-title">
+          <div id="rd-title"></div>
+          <div id="rd-sub"></div>
+        </div>
+        <div class="rd-actions">
+          <button class="icon-btn" id="btn-fav" title="Favorite"></button>
+          <button class="icon-btn" id="btn-goto" title="Go to page or chapter"><span data-icon="list"></span></button>
+          <button class="icon-btn" id="btn-settings-rd" title="Settings"><span data-icon="settings"></span></button>
+        </div>
+        <div id="scan"><i id="scan-fill"></i></div>
+      </header>
+
+      <div id="scroller"><article id="page"></article></div>
+
+      <div id="bubble" class="bubble hidden">
+        <button id="bubble-btn"><span data-icon="play" data-size="16"></span>Read from here</button>
+      </div>
+
+      <footer class="player">
+        <button class="icon-btn" id="btn-prev" title="Previous page (Left)"><span data-icon="prev"></span></button>
+        <button class="play" id="btn-play" title="Play / pause (Space)"><span data-icon="play" data-size="24"></span></button>
+        <button class="icon-btn" id="btn-next" title="Next page (Right)"><span data-icon="next"></span></button>
+        <div class="seek">
+          <button id="page-chip" class="chip">Page 1 / 1</button>
+          <input type="range" id="seek" min="1" max="1" value="1">
+        </div>
+        <div class="speed">
+          <span id="speed-val">1.0×</span>
+          <input type="range" id="speed" min="50" max="250" step="5" value="100">
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ GO TO MODAL ============ -->
+  <div id="modal" class="modal hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>Go to</h2>
+        <button class="icon-btn" id="modal-close" title="Close"><span data-icon="close"></span></button>
+      </div>
+      <div class="goto-row">
+        <label for="goto-page">Page</label>
+        <input type="number" id="goto-page" min="1">
+        <span id="goto-total"></span>
+        <button class="btn primary" id="goto-go">Go</button>
+      </div>
+      <h3 id="chap-head">Chapters</h3>
+      <div id="chap-list" class="chap-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
