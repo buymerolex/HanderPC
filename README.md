@@ -1,8 +1,5 @@
 # Hander PC
 
-Open dist\Hander.exe on Windows x64. The portable executable is unsigned.
-To rebuild the source ZIP, extract it, install Node.js 22 or 24 with npm, and double-click build.bat.
-The first build requires internet access. The Android project is separate.
 
 ## Reading
 
