@@ -96,6 +96,7 @@ const epub = require('./epub')
 ipcMain.handle('novels', async (_, action, ...args) => {
   switch(action){
     case 'sources': return Object.keys(novels.providers)
+    case 'icons': return Object.fromEntries(Object.keys(novels.providers).map(p=>[p,novels.providerIcon(p)]))
     case 'search': return novels.search(...args)
     case 'details': return novels.details(...args)
     case 'read': return novels.read(...args)

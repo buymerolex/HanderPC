@@ -536,7 +536,12 @@ h3 {
 .online-list small {color:var(--accent2);font-weight:600;letter-spacing:.06em}
 .online-list .online-tools {margin:16px 0}
 .online-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
-#view-libraries .novel-card {display:flex;flex-direction:column;gap:12px;min-height:142px;text-align:left;padding:20px;background:linear-gradient(135deg,var(--deep),var(--charcoal))}
-.novel-card strong {font:600 21px/1.25 var(--text);overflow-wrap:anywhere}
+#view-libraries .novel-card {display:flex;flex-direction:column;gap:10px;text-align:left;padding:10px 10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--deep),var(--charcoal))}
+#view-libraries .novel-card strong {font:600 16px/1.3 var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.provider-strip {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.prov-btn {width:34px;height:34px;padding:4px;border-radius:8px;background:var(--charcoal);border:1px solid var(--slate);cursor:pointer}
+.prov-btn:hover {border-color:var(--accent)}
+.prov-btn img {width:100%;height:100%;object-fit:contain}
+.prov-icon {width:16px;height:16px;border-radius:3px;vertical-align:middle;margin-right:4px}
 #view-libraries .chapter-row {width:100%;text-align:left;margin:3px 0}
 .chapter-row.saved::before {content:"✓  ";color:var(--gold)}

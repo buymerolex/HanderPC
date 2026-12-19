@@ -43,6 +43,7 @@ export async function setup(open,toast,favorite,isFav,forget){
     return b
   }
   const sources=await api('sources')
+  const icons=await api('icons')
   for(const p of ['All sources',...sources])select.add(new Option(p,p))
   select.value=localStorage.getItem('provider')||'NovelBin'
   select.onchange=()=>{localStorage.setItem('provider',select.value);safe(search)()}
@@ -51,7 +52,16 @@ export async function setup(open,toast,favorite,isFav,forget){
     const b=await api('import')
     if(b)await saveBook(b)
   }))
-  root.append(tools,queue,panel)
+  const strip=el('div','','provider-strip')
+  for(const p of sources){
+    const b=el('button','','prov-btn')
+    const img=new Image()
+    img.src=icons[p]; img.alt=p; img.title=p; img.referrerPolicy='no-referrer'
+    b.append(img)
+    b.onclick=safe(()=>{select.value=p;localStorage.setItem('provider',p);return search()})
+    strip.append(b)
+  }
+  root.append(tools,strip,queue,panel)
   let back=shelf,version=0,current,job
   function reset(...nodes){
     current=null
@@ -76,7 +86,22 @@ export async function setup(open,toast,favorite,isFav,forget){
             if(id===version)await saveBook(b)
           }catch(e){if(id===version)panel.append(el('p',e.message))}
         },'novel-card')
-        card.append(el('small',a.p),el('strong',a.title))
+        const cover=el('div','','cover')
+        if(a.cover){
+          const img=new Image()
+          img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'
+          img.src=a.cover
+          img.onerror=()=>{img.remove();cover.innerHTML='<div class="cover-ph">📕</div>'}
+          cover.append(img)
+        }else{
+          cover.innerHTML='<div class="cover-ph">📕</div>'
+        }
+        const body=el('div','','card-body')
+        const meta=el('div','','card-meta')
+        if(icons[a.p]){const pi=new Image();pi.className='prov-icon';pi.src=icons[a.p];pi.referrerPolicy='no-referrer';meta.append(pi)}
+        meta.append(el('small',a.p))
+        body.append(el('strong',a.title),meta)
+        card.append(cover,body)
         grid.append(card)
       }
       if(!results.length)panel.append(el('p','No titles found. Try another source or search term.'))
@@ -147,7 +172,20 @@ export async function setup(open,toast,favorite,isFav,forget){
     finally{job=null}
   }
   async function detail(b){
-    const id=reset(button('← Back',back),el('h2',b.title),el('small',[b.p,b.author,b.chapters.length+' chapters'].filter(Boolean).join('   ·   ')))
+    const hero=el('div','','continue')
+    const hc=el('div','','hero-cover')
+    const hb=el('div','','hero-body')
+    hb.append(el('div',b.p,'eyebrow'),el('div',b.title,'hero-title'),
+      el('div',[b.author,b.chapters.length+' chapters'].filter(Boolean).join(' · '),'hero-sub'))
+    hero.append(hc,hb)
+    if(b.cover){
+      const img=new Image(); img.alt=''; img.referrerPolicy='no-referrer'; img.src=b.cover
+      img.onerror=()=>{img.remove();hc.textContent='📕'}
+      hc.append(img)
+    }else{
+      hc.textContent='📕'
+    }
+    const id=reset(button('← Back',back),hero)
     current=b.path
     const keys=new Set(await data('text','getAllKeys'))
     if(id!==version)return

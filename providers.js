@@ -19,8 +19,30 @@ function check(p,url){
   if(!Object.hasOwn(providers,p)||u.origin!=='https://'+providers[p][0]||u.username||u.password) throw Error('Unsupported source')
   return u.href
 }
+function fullsize(src){
+  return src.replace(/-(\d+)x(\d+)(?=\.(jpe?g|png|webp)(\?.*)?$)/i,'')
+}
+function nearestImg($,a){
+  let node=a
+  for(let i=0;i<6&&node&&node.length;i++){
+    const el0=node[0]
+    if(!el0||el0.type==='root'||el0.name==='body'||el0.name==='html')break
+    const img=node.find('img').first()
+    if(img.length){
+      const src=img.attr('data-src')||img.attr('data-lazy-src')||img.attr('data-original')||img.attr('src')
+      if(src&&!src.startsWith('data:'))return fullsize(src)
+    }
+    node=node.parent()
+  }
+  return null
+}
 async function page(p,url,form,redirects=0){
   const r=await fetch(check(p,url),{redirect:'manual',signal:AbortSignal.timeout(25000),
+    headers:{
+      'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+      'Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language':'en-US,en;q=0.9'
+    },
     ...(form?{method:'POST',body:new URLSearchParams(form)}:{})})
   if([301,302,303,307,308].includes(r.status)&&redirects<4&&r.headers.has('location')){
     await r.body?.cancel()
@@ -42,7 +64,9 @@ function links($,selector,p,url){
     if(!href||!title||href.startsWith('#'))return
     try{
       const path=check(p,new URL(href,url))
-      found.set(path,{p,title,path})
+      let cover=null
+      try{const c=nearestImg($,a); if(c)cover=new URL(c,url).href}catch{}
+      found.set(path,{p,title,path,cover})
     }catch{}
   })
   return [...found.values()]
@@ -51,7 +75,15 @@ async function search(p,q){
   const [host,route,selector]=providers[p]
   if(p==='NovelBin'){
     const url='https://'+host+route.replace('%s',encodeURIComponent(q)).replace('SEARCH_KEYWORD',q?'SEARCH_KEYWORD':'HOT')
-    return JSON.parse(await page(p,url)).items.map(n=>({p,path:'https://'+host+'/novel/'+encodeURIComponent(n.novel_id),title:n.novel_name,author:n.novel_author,summary:load(n.novel_desc||'').text().slice(0,2000)}))
+    const json=JSON.parse(await page(p,url))
+    // TODO: one-time debug — remove after confirming the cover key
+    if(!globalThis.__nbLogged){globalThis.__nbLogged=true;console.log('NovelBin item[0]:',JSON.stringify(json.items[0]))}
+    return json.items.map(n=>({
+      p,path:'https://'+host+'/novel/'+encodeURIComponent(n.novel_id),
+      title:n.novel_name,author:n.novel_author,
+      cover:n.novel_image||n.novel_cover||n.cover||n.image||null,
+      summary:load(n.novel_desc||'').text().slice(0,2000)
+    }))
   }
   const url='https://'+host+(q||p==='Gutenberg'?route.replace('%s',encodeURIComponent(q)):p==='RoyalRoad'?'/fictions/best-rated':p==='ReadNovelFull'?'/novel-list/most-popular':p==='NoBadNovel'?'/series':'/')
   return links(load(await page(p,url)),selector,p,url).slice(0,60)
@@ -109,7 +141,7 @@ async function details(book){
     chapters.reverse()
   }
   if(!chapters.length) throw Error('No readable chapters found. The source may have changed.')
-  return {p,path,title,summary,author,chapters}
+  return {...book,p,path,title,summary,author,chapters}
 }
 async function read(p,c){
   if(c.text)return c.text
@@ -129,4 +161,7 @@ async function read(p,c){
   if(!text.length) throw Error('Chapter unavailable or restricted')
   return text
 }
-module.exports={providers,search,details,read,paragraphs}
+function providerIcon(p){
+  return Object.hasOwn(providers,p)?'https://www.google.com/s2/favicons?sz=64&domain='+providers[p][0]:null
+}
+module.exports={providers,search,details,read,paragraphs,providerIcon}
