@@ -193,7 +193,7 @@ Grab the newest build from the [Releases page](../../releases/latest):
 
 | File | What it does |
 | --- | --- |
-| `Hander-Setup-4.0.0.exe` | **Installer (recommended).** Installs for the current user only — no admin prompt — into `%LOCALAPPDATA%\Programs\Hander`, creates a **Hander** shortcut on the Desktop and Start Menu, and adds an uninstall entry in Settings → Apps. |
+| `HanderSetup.exe` | **Installer (recommended).** Installs for the current user only — no admin prompt — into `%LOCALAPPDATA%\Programs\Hander`, creates a **Hander** shortcut on the Desktop and Start Menu, and adds an uninstall entry in Settings → Apps. |
 | `Hander-4.0.0-win-x64.zip` | **Portable.** Extract the whole folder anywhere and run `Hander.exe` from inside it. |
 
 > [!IMPORTANT]
