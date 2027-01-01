@@ -1,17 +1,25 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="Hander — novel and manga reader (animated banner)" width="100%">
+  <img src="docs/banner.svg" alt="Hander - novel and manga reader" width="100%">
 </div>
 
 <p align="center">
   <img src="assets/logo.png" alt="Hander logo" width="130" height="130">
 </p>
 
-<h2 align="center">Hander — Novel &amp; Manga Reader</h2>
+<h2 align="center">Hander</h2>
 
 <p align="center">
-  <b>One Windows desktop app that reads novels and manga.</b><br>
-  On launch it asks <i>“What would you like to read today?”</i> — pick <b>Novel</b> or <b>Manga</b>, and switch any time from the top bar.
+  <b>a little desktop app I made for reading novels and manga in one place</b><br>
 </p>
+
+so basically, I got tired of jumping between sites and apps every time I wanted to read
+something, so I made my own. it started out kinda vibecoded, not gonna lie, but I've been
+using it as my main reader for a while now and fixing whatever bugged me, and I'm honestly
+pretty happy with where it's at. figured other people might enjoy it too, so here it is.
+
+when you open it, it asks what you feel like reading today: novels or manga. they each get
+their own library, reader and settings, and you can switch between them from the top bar
+whenever you want.
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-4.0.0-f2c46b?style=for-the-badge&amp;logo=github&amp;logoColor=black" alt="Release 4.0.0"></a>
@@ -21,31 +29,33 @@
 
 ---
 
-## ✨ What Hander does
+## what it does
 
-- 📚 **Two readers in one** — Novel and Manga sides, each with its own library, reader and settings.
-- 🌐 **26 sources** — 6 manga and 20 novel providers; the **All sources** search covers every one of them at once.
-- 🔎 **Search by genre, endless results** — pick a genre or just type it (“romance”); the results keep loading more as you scroll.
-- 🕶️ **Incognito mode** — while it is on, nothing you open or read is saved to history, progress, bookmarks or the library.
-- 🖥️ **Fullscreen focus &amp; cinema modes** — real fullscreen, bottom bars and page numbers hidden, controls back on mouse move or Esc.
-- 🎨 **Themes &amp; typography** — 13 built-in themes with dark and light palettes, full custom colour editing, import/export, 9 reading fonts and the bundled **Nunito** interface font.
-- ⬇️ **Offline library** — download chapters as `.cbz` into the folder you choose and read them without internet.
-- 🔊 **Text-to-speech** — let Hander read novels out loud while you relax.
-- 📤 **EPUB export** for novels, 🎮 **Discord Rich Presence**, and a reader settings dialog with tabs for layout, image fit, keys and behaviour.
+- reads novels and manga, each side has its own library. switch any time from the top bar
+- 26 sources (6 manga, 20 novels), and an "All sources" search that hits all of them at once
+- you can pick a genre from the dropdown or literally just type "romance" in the search box, and results keep loading as you scroll
+- incognito mode that actually behaves. nothing you open or read gets saved while it's on
+- fullscreen focus and cinema mode for manga, everything hides until you move the mouse or hit Esc
+- 13 themes with dark and light versions, plus a full custom theme editor if you're picky. 9 reading fonts too, and the whole UI uses Nunito
+- downloads chapters as .cbz so you can read without internet
+- text to speech for novels, epub export, and discord rich presence just because it was fun to add
+- the reader settings dialog got a redesign, it has tabs for layout, image fit, keybinds and behaviour
+
+some stuff isn't perfect. mangapill only gives one batch of results per search, manga livre
+is in portuguese so its genres are in portuguese too, and only manga search keeps loading
+more pages right now. novels only show genres when the site actually gives them to us.
 
 ---
 
-## 🧰 Tech stack
+## what I built it with
 
-<p align="center"><b>Languages &amp; Markup</b></p>
+nothing fancy, just Electron and normal web stuff, cheerio for scraping and electron-builder
+for packaging it.
+
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&amp;logo=css3&amp;logoColor=white" alt="CSS3">
-</p>
-
-<p align="center"><b>Runtime &amp; Tooling</b></p>
-<p align="center">
   <img src="https://img.shields.io/badge/Electron-2B2E3A?style=for-the-badge&amp;logo=electron&amp;logoColor=9FEAF9" alt="Electron">
   <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js">
   <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white" alt="npm">
@@ -54,12 +64,13 @@
 
 ---
 
-## 🔌 Sources
+## sources
 
-The source strip puts **All sources** first, so one search can cover every provider. Sites that ask
-“verify you are human” open their own check window for you to complete — Hander never solves it.
+every source is a tile in the strip, "All sources" comes first so one search covers
+everything. some sites ask you to verify you're human, hander opens the site's own check
+window so you can do it yourself. it never tries to solve it for you.
 
-<h3 align="center">📖 Manga — 6 sources</h3>
+<h3 align="center">Manga (6)</h3>
 
 <table align="center">
   <tr>
@@ -90,7 +101,7 @@ The source strip puts **All sources** first, so one search can cover every provi
   </tr>
 </table>
 
-<h3 align="center">📚 Novels — 20 sources</h3>
+<h3 align="center">Novels (20)</h3>
 
 <table align="center">
   <tr>
@@ -183,30 +194,30 @@ The source strip puts **All sources** first, so one search can cover every provi
   </tr>
 </table>
 
-<sub>Logos are the sites' own favicons, shown for identification. The adapters live in <code>manga-providers.js</code> and <code>providers.js</code>.</sub>
+<sub>the logos are just the sites' favicons so you can tell which one is which. adapters live in <code>manga-providers.js</code> (manga) and <code>providers.js</code> (novels)</sub>
 
 ---
 
-## ⬇️ Download &amp; install
+## download
 
-Grab the newest build from the [Releases page](../../releases/latest):
+grab the newest build from [Releases](../../releases/latest)
 
-| File | What it does |
+| file | what it does |
 | --- | --- |
-| `Hander-Setup-4.0.0.exe` | **Installer (recommended).** Installs for the current user only — no admin prompt — into `%LOCALAPPDATA%\Programs\Hander`, creates a **Hander** shortcut on the Desktop and Start Menu, and adds an uninstall entry in Settings → Apps. |
-| `Hander-4.0.0-win-x64.zip` | **Portable.** Extract the whole folder anywhere and run `Hander.exe` from inside it. |
+| `Hander-Setup-4.0.0.exe` | the installer, this is the one you probably want. installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\Hander`, puts a Hander shortcut on the desktop and in the start menu, and shows up in Settings > Apps so you can uninstall it |
+| `Hander-4.0.0-win-x64.zip` | the portable one. extract the whole folder anywhere and run `Hander.exe` from inside it |
 
 > [!IMPORTANT]
-> Do **not** copy `Hander.exe` out of its folder on its own — it needs the DLLs and `resources`
-> folder beside it, otherwise Windows reports a missing `ffmpeg.dll` (or similar). Use the shortcut
-> the installer creates, or keep the extracted folder together.
+> don't move `Hander.exe` out of its folder by itself. it needs the DLLs and the `resources`
+> folder next to it or windows will complain about `ffmpeg.dll` (or something similar). use the
+> shortcut from the installer, or just keep the extracted folder together.
 
-### Build from source
+### building it yourself
 
-- `run.bat` — starts Hander straight from the folder (needs Node installed).
-- `build.bat` — installs dependencies and builds `dist\win-unpacked\Hander.exe`, plus the shareable ZIP `dist\Hander-4.0.0-win-x64.zip`.
-- `build-installer.bat` — builds the per-user installer `dist\Hander-Setup-4.0.0.exe` (see [Installer](#installer-windows-per-user-no-admin)).
-- `build-portable.bat` — single-file portable build (NSIS; fails on some PCs).
+- `run.bat`: runs hander straight from the folder (needs node installed)
+- `build.bat`: installs deps and builds `dist\win-unpacked\Hander.exe`, plus a shareable ZIP next to it
+- `build-installer.bat`: builds the per-user installer `dist\Hander-Setup-4.0.0.exe` (see [Installer](#installer-windows-per-user-no-admin))
+- `build-portable.bat`: single-file portable build. this is the NSIS one and it fails on some PCs
 
 ---
 
@@ -295,7 +306,7 @@ would need re-checking first.
 - Page Layout: Page Display Style (Single Page, Double Page, Long Strip, Wide Strip), Reading
   Direction (Left To Right / Right To Left), Header Visibility (Header Hidden / Header Shown),
   Progress Bar Style (Progress Hidden / Progress Lightbar / Normal Progress), Progress Bar Position
-  (Bottom / Left / Right), Progress Size (1–20 pixels), Cursor action hints (None / Overlay /
+  (Bottom / Left / Right), Progress Size (1-20 pixels), Cursor action hints (None / Overlay /
   Cursor), Reader extras (menu button when the header is hidden, page number when progress is
   hidden, Greyscale pages, Dim pages) and Reader Background Color (Use Theme / White / Black).
   Wide Strip is the edge-to-edge mobile layout; Long Strip is the classic webtoon column.
@@ -307,7 +318,7 @@ would need re-checking first.
   navigation, reading ruler and position, focus mode, reduced motion, reader text size, reading
   break reminder and this manga's bookmarks (press B while reading to add one).
 - Zoom (manga only): toolbar − / + and the percentage (click it to reset to 100%), Ctrl + / − / 0,
-  Ctrl + mouse wheel or touchpad pinch. Range 30 %–400 %; the reading position is kept.
+  Ctrl + mouse wheel or touchpad pinch. Range 30%-400%; the reading position is kept.
 - Progress is saved as chapter + page + position inside the page + zoom + mode + time, written
   periodically while reading (interval can be changed, or autosave turned off). A chapter is only
   marked read when you reach its end. A small Continue / Start over / Chapters prompt appears on
@@ -335,8 +346,8 @@ would need re-checking first.
 - Settings → Themes shows the current theme and an **Open themes** button. The theme picker has
   three tabs: **Theme**, **Typography** and **Layout**.
 - Theme tab: a DARK MODE switch (every theme has a dark and a light palette), a grid of 13 theme
-  colours — Default, Gray, Sepia, Crimson, Meadow, Rosewood, Azure, Dawnlight, Ember, Aurora,
-  Ocean, Mist, AMOLED — each with a two-colour preview (background + accent) and the active card
+  colours (Default, Gray, Sepia, Crimson, Meadow, Rosewood, Azure, Dawnlight, Ember, Aurora,
+  Ocean, Mist, AMOLED), each with a two-colour preview (background + accent) and the active card
   outlined, and the Annotation highlighter row (5 colours; the chosen one is the text selection
   colour while reading). Under the grid: Customise colours, New theme, Export, Import, Restore
   presets. Click a card to apply it, double-click to edit all 20 colours (9 app + 11 reader,
@@ -344,9 +355,9 @@ would need re-checking first.
   a copy, Delete theme (custom themes). Preset edits are kept as an override of the dark or light
   palette and "Restore presets" undoes them. Everything is stored in `hander:themes` and applied
   through CSS variables. Export / Import uses a small JSON file.
-- Typography tab: novel reading font (Garamond / Georgia / Clean) and novel text size — shared
+- Typography tab: novel reading font (Garamond / Georgia / Clean) and novel text size (shared
   with Settings → Text size and Typeface, so both stay in sync.
-- Layout tab: app content width (700–1400 px), Reduce motion and Hide scrollbars, stored in
+- Layout tab: app content width (700-1400 px), Reduce motion and Hide scrollbars, stored in
   `hander:layout`.
 - Source strip (novels and manga): an "All sources" tile comes first and is the novel default.
   Clicking the active source tile again (or clicking Online / Manga again in the top bar or
@@ -355,18 +366,18 @@ would need re-checking first.
 
 ## Files
 
-- `main.js` — Electron main process: windows, IPC (`novels`, `manga`, covers, CBZ writer,
+- `main.js`: Electron main process: windows, IPC (`novels`, `manga`, covers, CBZ writer,
   settings), the verify window for novel sources, Discord RPC.
-- `preload.js` — `window.hander` bridge.
-- `providers.js` — novel source adapters.
-- `manga-providers.js` — manga source adapters (MangaDex + HTML sources).
-- `epub.js` — EPUB export for novels.
-- `rpc.js` — Discord Rich Presence.
-- `renderer/` — UI (`index.html`, `styles.css`, `app.js`, `online.js`, `manga.js`,
+- `preload.js`: `window.hander` bridge.
+- `providers.js`: novel source adapters.
+- `manga-providers.js`: manga source adapters (MangaDex + HTML sources).
+- `epub.js`: EPUB export for novels.
+- `rpc.js`: Discord Rich Presence.
+- `renderer/`: UI (`index.html`, `styles.css`, `app.js`, `online.js`, `manga.js`,
   `manga-reader.js`, `theme.js`, `db.js`, `manga-db.js`, `icons.js`, `covers.js`).
-- `assets/` — app icon, logo and the bundled Nunito font.
-- `docs/` — README artwork: the animated `banner.svg` and the provider logos in `docs/logos/` (not shipped in the app).
-- `installer/` — fallback per-user installer (`Install-Hander.bat` + `install.ps1`).
+- `assets/`: app icon, logo and the bundled Nunito font.
+- `docs/`: README artwork: the animated `banner.svg` and the provider logos in `docs/logos/` (not shipped in the app).
+- `installer/`: fallback per-user installer (`Install-Hander.bat` + `install.ps1`).
 
 ## Settings keys
 
@@ -379,17 +390,17 @@ and `hander:manga-recents` (history), `hander:incognito` (`1` when on), `hander:
 `hander:manga-provider` (chosen source), `hander:manga-reader` (reader preferences),
 `hander:manga-progress:<manga>`, `hander:manga-marks:<manga>`, `hander:layout` (layout tab).
 
-## 4.1 — reader fixes, mockup settings dialog, search and library updates
+## 4.1 - reader fixes, mockup settings dialog, search and library updates
 
 - **Reader scrolling / auto scroll**: pages no longer jump back to where they were when a download started; only the measured height change of an image above the viewport is compensated.
 - **Focus mode = fullscreen**: focus and cinema mode ask the window for real fullscreen, leave it again when turned off or when fullscreen is exited (F11/Esc), and hide the bottom progress bar, page pill and page number. With no fullscreen the reader toolbar keeps clear of the window buttons.
-- **Reader Settings dialog** rebuilt to match the reference mockup (418 x 458 dark panel, left tab column Page Layout / Image fit / Keybinds / Behaviors, segmented rows, orange accents). All previous options (zoom, scroll speed, bookmarks, ruler, focus…) are still there.
+- **Reader Settings dialog** rebuilt to match the reference mockup (418 x 458 dark panel, left tab column Page Layout / Image fit / Keybinds / Behaviors, segmented rows, orange accents). All previous options (zoom, scroll speed, bookmarks, ruler, focus...) are still there.
 - **Font**: Nunito (bundled in `assets/fonts/Nunito.ttf`, SIL OFL) is now the interface font for the whole app. The reading font list grew to nine choices (Garamond, Georgia, Clean, Nunito, Cambria, Palatino, Verdana, Trebuchet, Candara) in Settings and the Theme picker.
 - **Incognito**: while incognito is on, the manga reader saves no progress, read marks or bookmarks, novels do not save the reading position, and opening an info page no longer files the title into My manga / My novels. Titles join the library only when you read, favorite or download them.
 - **Delete from the library**: every row in My manga and My novels has a remove (×) button; it deletes the saved chapters, favorites, recents and progress of that title.
 - **Genres on info pages**: manga (including MangaNato and MangaPill, whose detail pages now extract genres) and novels (where the source lists genres/tags) show a genre chips row.
-- **Genre search and paging**: new genre picker in the manga search bar; typing a genre word (“romance”) searches that genre too. MangaDex (tags + offset), MangaNato, MangaPill, MangaKatana, Manga Livre and Asura Scans each map the genre to their own filter, and the result list scrolls infinitely (next page requested from every source that has more). Sources without a matching genre filter fall back to a title search for the genre word.
-- **All Sources + verification**: “verify you are human” windows now also open during All Sources searches (manga and novels), one check window at a time, and the search carries on afterwards.
+- **Genre search and paging**: new genre picker in the manga search bar; typing a genre word ("romance") searches that genre too. MangaDex (tags + offset), MangaNato, MangaPill, MangaKatana, Manga Livre and Asura Scans each map the genre to their own filter, and the result list scrolls infinitely (next page requested from every source that has more). Sources without a matching genre filter fall back to a title search for the genre word.
+- **All Sources + verification**: "verify you are human" windows now also open during All Sources searches (manga and novels), one check window at a time, and the search carries on afterwards.
 
 Known limits: MangaPill has no working page parameter (one batch per search); Manga Livre's catalogue is Portuguese (genre slugs are the Portuguese ones); the Electron GUI could not be launched in the build environment, so these changes were checked by syntax checks and live provider probes rather than a visual run.
 
@@ -397,7 +408,7 @@ Known limits: MangaPill has no working page parameter (one batch per search); Ma
 
 Installing puts the app in `%LOCALAPPDATA%\Programs\Hander` and adds a **Hander** shortcut to the Desktop and the Start Menu, so nobody has to move `Hander.exe` out of its folder.
 
-**Option A — build a real installer (`build-installer.bat`)**
+**Option A: build a real installer (`build-installer.bat`)**
 
 1. Run `build-installer.bat`. It runs `npm install` and then `npm run dist:installer` (electron-builder NSIS, `perMachine: false`, no elevation).
 2. Upload the resulting `dist\Hander-Setup-4.0.0.exe` to the GitHub Release and link it as the download.
@@ -405,8 +416,12 @@ Installing puts the app in `%LOCALAPPDATA%\Programs\Hander` and adds a **Hander*
 
 If NSIS fails on the build PC with `Internal compiler error #12345: error creating mmap`, use Option B.
 
-**Option B — fallback script (`installer\Install-Hander.bat`)**
+**Option B: fallback script (`installer\Install-Hander.bat`)**
 
 1. Make sure the release has `Hander-*-win-x64.zip` attached (the ZIP from `build.bat`).
 2. Open `installer\Install-Hander.bat` once in Notepad and set `REPO` to your repository, e.g. `set "REPO=myname/Hander"`.
 3. Publish that `.bat` and `install.ps1` together (or tell users to download them). Running the BAT fetches the latest release ZIP from the GitHub API, extracts it to `%LOCALAPPDATA%\Programs\Hander`, creates the Desktop + Start Menu shortcuts, writes `Uninstall-Hander.cmd` and registers an entry under HKCU `...\Uninstall\Hander`.
+
+---
+
+<sub>© 2027 buymerolex. All rights reserved. See <a href="LICENSE">LICENSE</a>.</sub>

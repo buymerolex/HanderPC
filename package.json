@@ -4,12 +4,13 @@
   "description": "Novel and manga reader with text-to-speech, offline library, downloads and Discord Rich Presence",
   "main": "main.js",
   "author": "Hander",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win zip --x64",
-    "dist:portable": "electron-builder --win portable --x64"
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:installer": "electron-builder --win nsis --x64"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
@@ -50,6 +51,17 @@
     },
     "portable": {
       "artifactName": "Hander.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hander",
+      "artifactName": "Hander-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
     }
   }
 }
