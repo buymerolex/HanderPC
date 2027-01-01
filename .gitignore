@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Gradle cache
+.gradle/
+
+# IDE config
+.idea/
+*.iml
+
+# Android local config (contains local SDK path)
+local.properties
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

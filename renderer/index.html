@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hander</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="titlebar">
+    <button class="brand-btn" id="nav-home" title="Home">
+      <img src="../assets/logo.png" alt=""><span>HANDER</span>
+    </button>
+    <div id="mode-switch" class="mode-switch" role="group" aria-label="Novel or manga">
+      <button type="button" data-mode="novel">Novel</button>
+      <button type="button" data-mode="manga">Manga</button>
+    </div>
+    <nav id="nav">
+      <button class="nav-btn" data-nav="offline" title="Offline library"><span data-icon="wifiOff"></span></button>
+      <button class="nav-btn" data-nav="libraries" title="Online novels" style="width:86px">Online</button>
+      <button class="nav-btn" data-nav="settings" title="Settings"><span data-icon="settings"></span></button>
+      <button class="nav-btn incognito-btn" id="incognito-btn" type="button" title="Incognito mode: nothing you open is added to history or Recents"><span data-icon="ghost"></span></button>
+    </nav>
+  </div>
+
+  <main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view active">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div id="continue"></div>
+          <div class="cols">
+            <section class="col">
+              <h3>Recents</h3>
+              <div id="recents" class="list"></div>
+            </section>
+            <section class="col">
+              <h3>Favorites</h3>
+              <div id="favorites" class="list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OFFLINE ============ -->
+    <section id="view-offline" class="view">
+      <header class="lib-head">
+        <div class="page-title">
+          <h1>Offline</h1>
+          <p>Your PDF novels and downloaded online novels. No internet needed.</p>
+        </div>
+        <div class="lib-tools">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="search" type="text" placeholder="Search your library" spellcheck="false" autocomplete="off">
+          </label>
+          <button class="btn" id="btn-folder"><span data-icon="folder"></span><span id="folder-name">Choose folder</span></button>
+        </div>
+      </header>
+
+      <div id="lib-empty" class="empty">
+        <img src="../assets/logo.png" alt="">
+        <h2>Pick your novels folder.</h2>
+        <p>Choose the folder where your PDF novels live.<br>Downloaded online novels show up here automatically.</p>
+        <button class="btn primary" id="btn-choose">Choose folder</button>
+      </div>
+
+      <div id="lib-scroll" class="lib-scroll hidden">
+        <div id="lib-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="view-libraries" class="view"></section>
+
+    <!-- ============ MANGA HOME ============ -->
+    <section id="view-mhome" class="view">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div id="mcontinue"></div>
+          <div class="cols">
+            <section class="col">
+              <h3>Recent manga</h3>
+              <div id="mrecents" class="list"></div>
+            </section>
+            <section class="col">
+              <h3>Manga favorites</h3>
+              <div id="mfavorites" class="list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANGA SHELF (offline) ============ -->
+    <section id="view-moffline" class="view">
+      <header class="lib-head">
+        <div class="page-title">
+          <h1>Manga shelf</h1>
+          <p>Manga chapters you downloaded. No internet needed.</p>
+        </div>
+        <div class="lib-tools">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="msearch" type="text" placeholder="Search downloaded manga" spellcheck="false" autocomplete="off">
+          </label>
+          <button class="btn" id="m-browse"><span data-icon="manga"></span><span>Browse manga</span></button>
+        </div>
+      </header>
+
+      <div id="moffline-empty" class="empty">
+        <img src="../assets/logo.png" alt="">
+        <h2>No manga downloaded yet.</h2>
+        <p>Open a manga in Online manga and choose Download all or a chapter range.<br>Downloaded chapters are also saved as .cbz files in your library folder.</p>
+        <button class="btn primary" id="m-browse-empty">Browse manga</button>
+      </div>
+
+      <div id="moffline-scroll" class="lib-scroll hidden">
+        <div id="moffline-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="view-mlibraries" class="view"></section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view">
+      <div class="page-scroll">
+        <div class="set-head">
+          <button class="icon-btn" id="settings-back" title="Back"><span data-icon="back"></span></button>
+          <div class="page-title"><h1>Settings</h1></div>
+        </div>
+        <div class="settings-body">
+          <section>
+            <h3>Text size</h3>
+            <div class="row">
+              <input type="range" id="fs-range" min="16" max="36" step="1">
+              <span id="fs-val" class="val"></span>
+            </div>
+          </section>
+          <section>
+            <h3>Typeface</h3>
+            <div class="seg" id="font-seg">
+              <button data-font="garamond">Garamond</button>
+              <button data-font="georgia">Georgia</button>
+              <button data-font="clean">Clean</button>
+              <button data-font="nunito">Nunito</button>
+              <button data-font="cambria">Cambria</button>
+              <button data-font="palatino">Palatino</button>
+              <button data-font="verdana">Verdana</button>
+              <button data-font="trebuchet">Trebuchet</button>
+              <button data-font="candara">Candara</button>
+            </div>
+            <div class="preview">The lantern swung once, twice, and the corridor ahead swallowed its light.</div>
+          </section>
+          <section>
+            <h3>Voice</h3>
+            <div id="voice-list" class="voice-list"></div>
+            <p class="note">Voices come from Windows (Settings → Time &amp; Language → Speech). Windows does not expose a pitch control, so speed is adjusted from the player.</p>
+          </section>
+          <section>
+            <h3>Manga reading</h3>
+            <div class="seg" id="set-mr-mode-seg">
+              <button type="button" data-mode="webtoon">Webtoon</button>
+              <button type="button" data-mode="up">Scroll up</button>
+              <button type="button" data-mode="ltr">Paged →</button>
+              <button type="button" data-mode="rtl">Paged ←</button>
+              <button type="button" data-mode="phone">Phone</button>
+            </div>
+            <p class="note">Webtoon: one long strip, read top to bottom. Scroll up: starts at the bottom and reads upward. Paged → / Paged ←: one page at a time (Paged ← is manga direction — Left arrow or swipe right for the next page). Phone: edge-to-edge mobile-style strip. Fit, spread, margins, spacing, zoom, progress, bookmarks and interface options live in the reader's own settings (the gear button inside the manga reader).</p>
+            <div class="set-card mr-set-card">
+              <label class="rpc-toggle"><input type="checkbox" id="set-mr-auto-on"> <span>Auto slow scroll (Webtoon and Scroll up modes)</span></label>
+              <div class="row mr-row">
+                <span class="range-label">Speed</span>
+                <input type="range" id="set-mr-speed" min="10" max="240" step="5" value="40" aria-label="Auto scroll speed">
+                <span id="set-mr-speed-val" class="val mr-val">40 px/s</span>
+              </div>
+            </div>
+            <p class="note">While reading: mouse wheel, dragging or ↑/↓ scroll · ←/→ turn pages in the paged modes · PgUp/PgDn jump far · Home/End go to the start/end · Esc closes the panel, then the reader.</p>
+          </section>
+          <section>
+            <h3>Offline library</h3>
+            <div class="set-card folder-row">
+              <span id="set-folder"></span>
+              <button class="btn" id="set-folder-btn">Change</button>
+            </div>
+            <p class="note">Downloaded novels are written here as .epub files and downloaded manga chapters as .cbz files.</p>
+          </section>
+          <section>
+            <h3>Discord status</h3>
+            <div class="set-card rpc-card">
+              <label class="rpc-toggle"><input type="checkbox" id="rpc-on"> <span>Show what I'm reading in Discord</span></label>
+              <div class="rpc-row">
+                <input type="text" id="rpc-id" class="rpc-id" placeholder="Discord Application ID" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Discord Application ID">
+                <button class="btn" id="rpc-refresh" type="button">Check</button>
+              </div>
+              <div class="rpc-state" id="rpc-state">Off</div>
+            </div>
+            <p class="note">Create an application at discord.com/developers/applications (the name you give it is what Discord shows, e.g. "Hander App"), paste its Application ID above and keep the Discord desktop app running. The ID is public, not a password. Works for novels, PDFs and manga: Discord shows "Reading &lt;title&gt;", the chapter, and the cover when the title has an https cover.</p>
+          </section>
+          <section>
+            <h3>Themes</h3>
+            <div class="set-card theme-current-card">
+              <span class="theme-current-swatches" id="theme-current-swatches"><i></i><i></i></span>
+              <span class="theme-current-text"><b id="theme-current-name">Default</b><small id="theme-current-sub">Dark mode</small></span>
+              <button class="btn primary" id="theme-open" type="button"><span data-icon="palette"></span>Open themes</button>
+            </div>
+            <p class="note">Theme colours, dark mode, typography and layout live in the theme picker.</p>
+          </section>
+          <section>
+            <h3>History</h3>
+            <div class="set-card hist-card">
+              <div class="hist-intro">
+                <span class="grow">Novels and manga you open are listed on the Home screens. Delete a single entry below, or clear a whole list. Favorites, saved manga and reading progress are kept.</span>
+              </div>
+              <div class="hist-cols">
+                <div class="hist-col">
+                  <h4>Novel history <span id="hist-novel-count" class="hist-count"></span></h4>
+                  <div id="hist-novels" class="hist-list"></div>
+                </div>
+                <div class="hist-col">
+                  <h4>Manga history <span id="hist-manga-count" class="hist-count"></span></h4>
+                  <div id="hist-manga" class="hist-list"></div>
+                </div>
+              </div>
+              <div class="hist-actions">
+                <button class="btn" id="clear-novel-recents" type="button">Clear novel history</button>
+                <button class="btn" id="clear-manga-recents" type="button">Clear manga history</button>
+                <button class="btn" id="clear-recents" type="button">Clear all history</button>
+              </div>
+              <label class="rpc-toggle hist-incog"><input type="checkbox" id="set-incognito"> <span>Incognito mode — reading adds nothing to history (also the ghost button in the top bar)</span></label>
+            </div>
+          </section>
+          <section>
+            <h3>About</h3>
+            <p class="note">Hander 4.0 · Novel + Manga. Choose Novel or Manga each time the app starts; switch any time from the top bar. Colours come from the Themes section above.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ READER ============ -->
+    <section id="view-reader" class="view">
+      <header class="rd-head">
+        <button class="icon-btn" id="btn-back" title="Back (Esc)"><span data-icon="back"></span></button>
+        <div class="rd-title">
+          <div id="rd-title"></div>
+          <div id="rd-sub"></div>
+        </div>
+        <div class="rd-actions">
+          <button class="icon-btn" id="btn-fav" title="Favorite"></button>
+          <button class="icon-btn" id="btn-goto" title="Go to page or chapter"><span data-icon="list"></span></button>
+          <button class="icon-btn" id="btn-settings-rd" title="Settings"><span data-icon="settings"></span></button>
+        </div>
+        <div id="scan"><i id="scan-fill"></i></div>
+      </header>
+
+      <div id="scroller"><article id="page"></article></div>
+
+      <div id="bubble" class="bubble hidden">
+        <button id="bubble-btn"><span data-icon="play" data-size="16"></span>Read from here</button>
+      </div>
+
+      <footer class="player">
+        <button class="icon-btn" id="btn-prev" title="Previous page (Left)"><span data-icon="prev"></span></button>
+        <button class="play" id="btn-play" title="Play / pause (Space)"><span data-icon="play" data-size="24"></span></button>
+        <button class="icon-btn" id="btn-next" title="Next page (Right)"><span data-icon="next"></span></button>
+        <div class="seek">
+          <button id="page-chip" class="chip">Page 1 / 1</button>
+          <input type="range" id="seek" min="1" max="1" value="1">
+        </div>
+        <div class="speed">
+          <span id="speed-val">1.0×</span>
+          <input type="range" id="speed" min="50" max="250" step="5" value="100">
+        </div>
+      </footer>
+    </section>
+    <!-- ============ MANGA READER ============ -->
+    <section id="view-mreader" class="view">
+      <header class="rd-head mr-head" id="mr-head">
+        <button class="icon-btn" id="mr-back" title="Back (Esc)"><span data-icon="back"></span></button>
+        <button class="icon-btn" id="mr-prev-ch" title="Previous chapter"><span data-icon="prev"></span></button>
+        <div class="rd-title">
+          <div id="mr-title"></div>
+          <div id="mr-sub"></div>
+        </div>
+        <button class="icon-btn" id="mr-next-ch" title="Next chapter"><span data-icon="next"></span></button>
+        <button class="mr-chbtn" id="mr-ch-list" title="Chapter list (with read marks, bookmarks and restart)"><span data-icon="list"></span><span id="mr-ch-label">Ch. 1</span></button>
+        <div class="mr-zoom" role="group" aria-label="Zoom">
+          <button class="icon-btn" id="mr-zoom-out" type="button" title="Zoom out (Ctrl −)"><span data-icon="minus" data-size="18"></span></button>
+          <button class="mr-zoom-val" id="mr-zoom-val" type="button" title="Reset zoom to 100% (Ctrl 0)">100%</button>
+          <button class="icon-btn" id="mr-zoom-in" type="button" title="Zoom in (Ctrl +)"><span data-icon="plus" data-size="18"></span></button>
+        </div>
+        <button class="icon-btn" id="mr-bookmark" type="button" title="Bookmark this spot (B)"><span data-icon="bookmark" data-size="19"></span></button>
+        <button class="icon-btn on-gold" id="mr-auto" type="button" title="Auto slow scroll"></button>
+        <button class="icon-btn" id="mr-cinema" type="button" title="Cinema mode — hide everything (Esc exits)"><span data-icon="expand" data-size="19"></span></button>
+        <button class="icon-btn" id="mr-fullscreen" type="button" title="Fullscreen (F11)"><span data-icon="expand" data-size="19"></span></button>
+        <button class="icon-btn" id="mr-settings" type="button" title="Reader settings"><span data-icon="settings"></span></button>
+      </header>
+
+      <div id="mr-stage" class="mr-stage">
+        <div id="mr-scroll" class="mr-scroll"><div id="mr-strip" class="mr-strip"></div></div>
+        <div id="mr-paged" class="mr-paged hidden">
+          <div id="mr-paged-inner" class="mr-paged-inner"><div id="mr-paged-frame" class="mr-paged-frame"><img id="mr-paged-img" alt="" draggable="false"><img id="mr-paged-img2" alt="" draggable="false" hidden></div></div>
+        </div>
+        <div id="mr-focus" class="mr-focus hidden"></div>
+        <div id="mr-ruler" class="mr-ruler hidden"></div>
+        <div id="mr-pill" class="mr-pill"><span id="mr-pill-text"></span><i><b id="mr-pill-bar"></b></i></div>
+        <div id="mr-progbar" class="mr-progbar hidden"><b id="mr-progbar-fill"></b></div>
+        <div id="mr-pagenum" class="mr-pagenum hidden"></div>
+        <button id="mr-pinmenu" class="mr-pinmenu hidden" type="button" title="Reader settings"><span data-icon="settings"></span></button>
+        <div id="mr-resume" class="mr-resume hidden"></div>
+        <div id="mr-panel" class="mr-panel hidden" role="dialog" aria-label="Reader settings"></div>
+      </div>
+
+      <footer class="mr-foot" id="mr-foot">
+        <button class="icon-btn" id="mr-prev-page" title="Previous"><span data-icon="prev"></span></button>
+        <div class="mr-foot-mid">
+          <div id="mr-pos" class="mr-pos"></div>
+          <input type="range" id="mr-seek" min="0" max="1000" step="1" value="0" aria-label="Reading position">
+        </div>
+        <button class="icon-btn" id="mr-next-page" title="Next"><span data-icon="next"></span></button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ MANGA CHAPTER LIST ============ -->
+  <div id="mr-chmodal" class="modal hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="mr-chmodal-title">Chapters</h2>
+        <button class="icon-btn" id="mr-chmodal-close" title="Close"><span data-icon="close"></span></button>
+      </div>
+      <div id="mr-chlist" class="chap-list mr-chlist"></div>
+    </div>
+  </div>
+
+  <!-- ============ GO TO MODAL ============ -->
+  <div id="modal" class="modal hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>Go to</h2>
+        <button class="icon-btn" id="modal-close" title="Close"><span data-icon="close"></span></button>
+      </div>
+      <div class="goto-row">
+        <label for="goto-page">Page</label>
+        <input type="number" id="goto-page" min="1">
+        <span id="goto-total"></span>
+        <button class="btn primary" id="goto-go">Go</button>
+      </div>
+      <h3 id="chap-head">Chapters</h3>
+      <div id="chap-list" class="chap-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ START CHOOSER: Novel or Manga today ============ -->
+  <div id="choose" class="choose" role="dialog" aria-modal="true" aria-label="What would you like to read today?">
+    <div class="choose-inner">
+      <img class="choose-logo" src="../assets/logo.png" alt="">
+      <div class="eyebrow">Hander</div>
+      <h1>What would you like to read today?</h1>
+      <p class="choose-sub">Pick a side. You can switch between Novel and Manga any time from the top bar.</p>
+      <div class="choose-cards">
+        <button type="button" class="choose-card" data-pick="novel">
+          <span class="choose-ico"><span data-icon="book" data-size="40"></span></span>
+          <span class="choose-name">Novel</span>
+          <span class="choose-desc">Read chapters, EPUB and PDF with read-aloud voice, your library and downloads.</span>
+          <span class="choose-go">Read a novel</span>
+        </button>
+        <button type="button" class="choose-card" data-pick="manga">
+          <span class="choose-ico"><span data-icon="manga" data-size="40"></span></span>
+          <span class="choose-name">Manga</span>
+          <span class="choose-desc">Webtoon or paged reading from MangaDex, with offline downloads saved as CBZ files.</span>
+          <span class="choose-go">Read a manga</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ THEME EDITOR ============ -->
+  <div id="theme-editor" class="modal hidden" role="dialog" aria-modal="true" aria-label="Theme editor">
+    <div class="sheet theme-sheet">
+      <div class="sheet-head">
+        <h2 id="theme-ed-name">Edit theme</h2>
+        <button class="icon-btn" id="theme-ed-close" type="button" title="Close without saving"><span data-icon="close"></span></button>
+      </div>
+      <div class="theme-ed-top">
+        <input type="text" id="theme-ed-title" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Theme name" placeholder="Theme name">
+        <span class="note theme-ed-hint">Changes preview live. Nothing is saved until you press Save.</span>
+      </div>
+      <div id="theme-fields" class="theme-fields"></div>
+      <div class="theme-ed-foot">
+        <button class="btn" id="theme-ed-cancel" type="button">Cancel</button>
+        <button class="btn" id="theme-ed-ed" type="button">Delete theme</button>
+        <button class="btn" id="theme-ed-copy" type="button">Save as a copy</button>
+        <button class="btn primary" id="theme-ed-save" type="button">Save &amp; apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ THEME PICKER (Theme / Typography / Layout) ============ -->
+  <div id="theme-picker" class="tp-modal hidden" role="dialog" aria-modal="true" aria-label="Themes">
+    <div class="tp-dialog">
+      <div class="tp-head">
+        <div class="tp-tabs" role="tablist" aria-label="Theme sections">
+          <button type="button" class="tp-tab on" data-tp="theme" role="tab">Theme</button>
+          <button type="button" class="tp-tab" data-tp="type" role="tab">Typography</button>
+          <button type="button" class="tp-tab" data-tp="layout" role="tab">Layout</button>
+        </div>
+        <button class="icon-btn tp-close" id="tp-close" type="button" title="Close"><span data-icon="close"></span></button>
+      </div>
+      <div class="tp-body">
+        <section class="tp-pane" data-pane="theme">
+          <div class="tp-darkrow">
+            <span class="tp-dark-ico"><span data-icon="moon" data-size="18"></span></span>
+            <button type="button" class="tp-switch" id="tp-dark" role="switch" aria-checked="true" aria-label="Dark mode"><i></i></button>
+            <span class="tp-dark-ico"><span data-icon="sun" data-size="18"></span></span>
+            <span class="tp-dark-label">DARK MODE</span>
+          </div>
+          <h4 class="tp-cap">Theme colors</h4>
+          <div id="theme-grid" class="tp-grid"></div>
+          <div class="theme-actions tp-custom">
+            <button class="btn" id="theme-edit" type="button"><span data-icon="palette"></span>Customise colours</button>
+            <button class="btn" id="theme-new" type="button">New theme</button>
+            <button class="btn" id="theme-export" type="button">Export</button>
+            <button class="btn" id="theme-import" type="button">Import</button>
+            <button class="btn" id="theme-reset" type="button">Restore presets</button>
+            <input type="file" id="theme-import-file" accept="application/json,.json" hidden>
+          </div>
+          <h4 class="tp-cap">Annotation highlighter</h4>
+          <div id="tp-hl" class="tp-hl" role="group" aria-label="Annotation highlighter colour"></div>
+          <p class="note tp-note">The highlighter colour is used for selected text while reading. Click a theme card to apply it; double-click a card to edit every colour (changes preview live).</p>
+        </section>
+        <section class="tp-pane hidden" data-pane="type">
+          <h4 class="tp-cap">Reading font (novels)</h4>
+          <div class="seg tp-seg" id="tp-font">
+            <button type="button" data-font="garamond">Garamond</button>
+            <button type="button" data-font="georgia">Georgia</button>
+            <button type="button" data-font="clean">Clean</button>
+            <button type="button" data-font="nunito">Nunito</button>
+            <button type="button" data-font="cambria">Cambria</button>
+            <button type="button" data-font="palatino">Palatino</button>
+            <button type="button" data-font="verdana">Verdana</button>
+            <button type="button" data-font="trebuchet">Trebuchet</button>
+            <button type="button" data-font="candara">Candara</button>
+          </div>
+          <h4 class="tp-cap">Novel text size</h4>
+          <div class="tp-rangerow">
+            <input type="range" id="tp-fs" min="16" max="36" step="1" aria-label="Novel text size">
+            <span id="tp-fs-val" class="val"></span>
+          </div>
+          <p class="note tp-note">Typography is shared with Settings → Text size and Typeface, so changing it here changes it there too.</p>
+        </section>
+        <section class="tp-pane hidden" data-pane="layout">
+          <h4 class="tp-cap">Content width</h4>
+          <div class="tp-rangerow">
+            <input type="range" id="tp-pagemax" min="700" max="1400" step="20" aria-label="Content width">
+            <span id="tp-pagemax-val" class="val"></span>
+          </div>
+          <label class="tp-check"><input type="checkbox" id="tp-motion"> <span>Reduce motion (turn off app animations)</span></label>
+          <label class="tp-check"><input type="checkbox" id="tp-scrollbars"> <span>Hide scrollbars</span></label>
+          <p class="note tp-note">Layout applies to the whole app (Home, Online, Settings).</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
