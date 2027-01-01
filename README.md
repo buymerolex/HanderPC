@@ -1,15 +1,214 @@
-# Hander 4.0 — novel + manga reader (Windows desktop)
+<div align="center">
+  <img src="docs/banner.svg" alt="Hander — novel and manga reader (animated banner)" width="100%">
+</div>
 
-Hander is a desktop Electron app that reads **novels** and **manga**. On launch it asks
-"What would you like to read today?" — pick **Novel** or **Manga**; you can switch any
-time from the top bar. Each side keeps its own library, reader and settings.
+<p align="center">
+  <img src="assets/logo.png" alt="Hander logo" width="130" height="130">
+</p>
 
-## Run / build
+<h2 align="center">Hander — Novel &amp; Manga Reader</h2>
+
+<p align="center">
+  <b>One Windows desktop app that reads novels and manga.</b><br>
+  On launch it asks <i>“What would you like to read today?”</i> — pick <b>Novel</b> or <b>Manga</b>, and switch any time from the top bar.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/release-4.0.0-f2c46b?style=for-the-badge&amp;logo=github&amp;logoColor=black" alt="Release 4.0.0"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-3ec6b8?style=for-the-badge&amp;logo=windows11&amp;logoColor=white" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/electron-33-2B2E3A?style=for-the-badge&amp;logo=electron&amp;logoColor=9FEAF9" alt="Electron 33">
+</p>
+
+---
+
+## ✨ What Hander does
+
+- 📚 **Two readers in one** — Novel and Manga sides, each with its own library, reader and settings.
+- 🌐 **26 sources** — 6 manga and 20 novel providers; the **All sources** search covers every one of them at once.
+- 🔎 **Search by genre, endless results** — pick a genre or just type it (“romance”); the results keep loading more as you scroll.
+- 🕶️ **Incognito mode** — while it is on, nothing you open or read is saved to history, progress, bookmarks or the library.
+- 🖥️ **Fullscreen focus &amp; cinema modes** — real fullscreen, bottom bars and page numbers hidden, controls back on mouse move or Esc.
+- 🎨 **Themes &amp; typography** — 13 built-in themes with dark and light palettes, full custom colour editing, import/export, 9 reading fonts and the bundled **Nunito** interface font.
+- ⬇️ **Offline library** — download chapters as `.cbz` into the folder you choose and read them without internet.
+- 🔊 **Text-to-speech** — let Hander read novels out loud while you relax.
+- 📤 **EPUB export** for novels, 🎮 **Discord Rich Presence**, and a reader settings dialog with tabs for layout, image fit, keys and behaviour.
+
+---
+
+## 🧰 Tech stack
+
+<p align="center"><b>Languages &amp; Markup</b></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&amp;logo=css3&amp;logoColor=white" alt="CSS3">
+</p>
+
+<p align="center"><b>Runtime &amp; Tooling</b></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Electron-2B2E3A?style=for-the-badge&amp;logo=electron&amp;logoColor=9FEAF9" alt="Electron">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white" alt="npm">
+  <img src="https://img.shields.io/badge/electron--builder-47848F?style=for-the-badge&amp;logo=electron&amp;logoColor=white" alt="electron-builder">
+</p>
+
+---
+
+## 🔌 Sources
+
+The source strip puts **All sources** first, so one search can cover every provider. Sites that ask
+“verify you are human” open their own check window for you to complete — Hander never solves it.
+
+<h3 align="center">📖 Manga — 6 sources</h3>
+
+<table align="center">
+  <tr>
+    <td align="center" width="16%">
+      <a href="https://mangadex.org"><img src="docs/logos/mangadex.png" width="44" height="44" alt="MangaDex"></a><br>
+      <sub><b>MangaDex</b></sub>
+    </td>
+    <td align="center" width="16%">
+      <a href="https://asurascans.com"><img src="docs/logos/asura-scans.png" width="44" height="44" alt="Asura Scans"></a><br>
+      <sub><b>Asura Scans</b></sub>
+    </td>
+    <td align="center" width="16%">
+      <a href="https://mangapill.com"><img src="docs/logos/mangapill.png" width="44" height="44" alt="MangaPill"></a><br>
+      <sub><b>MangaPill</b></sub>
+    </td>
+    <td align="center" width="16%">
+      <a href="https://mangakatana.com"><img src="docs/logos/mangakatana.png" width="44" height="44" alt="MangaKatana"></a><br>
+      <sub><b>MangaKatana</b></sub>
+    </td>
+    <td align="center" width="16%">
+      <a href="https://mangalivre.to"><img src="docs/logos/manga-livre.png" width="44" height="44" alt="Manga Livre"></a><br>
+      <sub><b>Manga Livre</b></sub>
+    </td>
+    <td align="center" width="16%">
+      <a href="https://www.saiyanmanga.com"><img src="docs/logos/manganato.png" width="44" height="44" alt="MangaNato"></a><br>
+      <sub><b>MangaNato</b></sub>
+    </td>
+  </tr>
+</table>
+
+<h3 align="center">📚 Novels — 20 sources</h3>
+
+<table align="center">
+  <tr>
+    <td align="center" width="20%">
+      <a href="https://novelping.com"><img src="docs/logos/novelbin.png" width="44" height="44" alt="NovelBin"></a><br>
+      <sub><b>NovelBin</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://novelbuddy.me"><img src="docs/logos/novelbuddy.png" width="44" height="44" alt="NovelBuddy"></a><br>
+      <sub><b>NovelBuddy</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://wuxia.click"><img src="docs/logos/wuxiaclick.png" width="44" height="44" alt="WuxiaClick"></a><br>
+      <sub><b>WuxiaClick</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.wuxiabox.com"><img src="docs/logos/wuxiabox.png" width="44" height="44" alt="WuxiaBox"></a><br>
+      <sub><b>WuxiaBox</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://mtlnovel.me"><img src="docs/logos/mtlnovel.png" width="44" height="44" alt="MtlNovel"></a><br>
+      <sub><b>MtlNovel</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="20%">
+      <a href="https://readonlinefreebook.com"><img src="docs/logos/readonlinefreebook.svg" width="44" height="44" alt="ReadOnlineFreeBook"></a><br>
+      <sub><b>ReadOnlineFreeBook</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.nobadnovel.com"><img src="docs/logos/nobadnovel.png" width="44" height="44" alt="NoBadNovel"></a><br>
+      <sub><b>NoBadNovel</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://readnovelfull.com"><img src="docs/logos/readnovelfull.png" width="44" height="44" alt="ReadNovelFull"></a><br>
+      <sub><b>ReadNovelFull</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.sonicmtl.com"><img src="docs/logos/sonicmtl.png" width="44" height="44" alt="SonicMTL"></a><br>
+      <sub><b>SonicMTL</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://hiraethtranslation.com"><img src="docs/logos/hiraeth.png" width="44" height="44" alt="Hiraeth"></a><br>
+      <sub><b>Hiraeth</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="20%">
+      <a href="https://www.gutenberg.org"><img src="docs/logos/gutenberg.png" width="44" height="44" alt="Gutenberg"></a><br>
+      <sub><b>Gutenberg</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://libread.com"><img src="docs/logos/libread.png" width="44" height="44" alt="LibRead"></a><br>
+      <sub><b>LibRead</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.royalroad.com"><img src="docs/logos/royalroad.png" width="44" height="44" alt="Royal Road"></a><br>
+      <sub><b>Royal Road</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.scribblehub.com"><img src="docs/logos/scribblehub.png" width="44" height="44" alt="ScribbleHub"></a><br>
+      <sub><b>ScribbleHub</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://freewebnovel.com"><img src="docs/logos/freewebnovel.png" width="44" height="44" alt="FreeWebNovel"></a><br>
+      <sub><b>FreeWebNovel</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="20%">
+      <a href="https://meionovels.com"><img src="docs/logos/meionovels.png" width="44" height="44" alt="MeioNovels"></a><br>
+      <sub><b>MeioNovels</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://sakuranovel.id"><img src="docs/logos/sakuranovel.png" width="44" height="44" alt="SakuraNovel"></a><br>
+      <sub><b>SakuraNovel</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://novelphoenix.com"><img src="docs/logos/novelphoenix.png" width="44" height="44" alt="NovelPhoenix"></a><br>
+      <sub><b>NovelPhoenix</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.wattpad.com"><img src="docs/logos/wattpad.png" width="44" height="44" alt="Wattpad"></a><br>
+      <sub><b>Wattpad</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://www.webnovel.com"><img src="docs/logos/webnovel.png" width="44" height="44" alt="WebNovel"></a><br>
+      <sub><b>WebNovel</b></sub>
+    </td>
+  </tr>
+</table>
+
+<sub>Logos are the sites' own favicons, shown for identification. The adapters live in <code>manga-providers.js</code> and <code>providers.js</code>.</sub>
+
+---
+
+## ⬇️ Download &amp; install
+
+Grab the newest build from the [Releases page](../../releases/latest):
+
+| File | What it does |
+| --- | --- |
+| `Hander-Setup-4.0.0.exe` | **Installer (recommended).** Installs for the current user only — no admin prompt — into `%LOCALAPPDATA%\Programs\Hander`, creates a **Hander** shortcut on the Desktop and Start Menu, and adds an uninstall entry in Settings → Apps. |
+| `Hander-4.0.0-win-x64.zip` | **Portable.** Extract the whole folder anywhere and run `Hander.exe` from inside it. |
+
+> [!IMPORTANT]
+> Do **not** copy `Hander.exe` out of its folder on its own — it needs the DLLs and `resources`
+> folder beside it, otherwise Windows reports a missing `ffmpeg.dll` (or similar). Use the shortcut
+> the installer creates, or keep the extracted folder together.
+
+### Build from source
 
 - `run.bat` — starts Hander straight from the folder (needs Node installed).
-- `build.bat` — installs dependencies and builds `dist\win-unpacked\Hander.exe`, plus a
-  shareable ZIP next to it.
-- `build-portable.bat` — single-file portable build.
+- `build.bat` — installs dependencies and builds `dist\win-unpacked\Hander.exe`, plus the shareable ZIP `dist\Hander-4.0.0-win-x64.zip`.
+- `build-installer.bat` — builds the per-user installer `dist\Hander-Setup-4.0.0.exe` (see [Installer](#installer-windows-per-user-no-admin)).
+- `build-portable.bat` — single-file portable build (NSIS; fails on some PCs).
+
+---
 
 ## Novel side
 
@@ -165,7 +364,9 @@ would need re-checking first.
 - `rpc.js` — Discord Rich Presence.
 - `renderer/` — UI (`index.html`, `styles.css`, `app.js`, `online.js`, `manga.js`,
   `manga-reader.js`, `theme.js`, `db.js`, `manga-db.js`, `icons.js`, `covers.js`).
-- `assets/` — app icon.
+- `assets/` — app icon, logo and the bundled Nunito font.
+- `docs/` — README artwork: the animated `banner.svg` and the provider logos in `docs/logos/` (not shipped in the app).
+- `installer/` — fallback per-user installer (`Install-Hander.bat` + `install.ps1`).
 
 ## Settings keys
 
@@ -191,3 +392,21 @@ and `hander:manga-recents` (history), `hander:incognito` (`1` when on), `hander:
 - **All Sources + verification**: “verify you are human” windows now also open during All Sources searches (manga and novels), one check window at a time, and the search carries on afterwards.
 
 Known limits: MangaPill has no working page parameter (one batch per search); Manga Livre's catalogue is Portuguese (genre slugs are the Portuguese ones); the Electron GUI could not be launched in the build environment, so these changes were checked by syntax checks and live provider probes rather than a visual run.
+
+## Installer (Windows, per-user, no admin)
+
+Installing puts the app in `%LOCALAPPDATA%\Programs\Hander` and adds a **Hander** shortcut to the Desktop and the Start Menu, so nobody has to move `Hander.exe` out of its folder.
+
+**Option A — build a real installer (`build-installer.bat`)**
+
+1. Run `build-installer.bat`. It runs `npm install` and then `npm run dist:installer` (electron-builder NSIS, `perMachine: false`, no elevation).
+2. Upload the resulting `dist\Hander-Setup-4.0.0.exe` to the GitHub Release and link it as the download.
+3. Users double-click it; it installs for the current user and creates the shortcuts. It also appears in Settings > Apps so it can be uninstalled.
+
+If NSIS fails on the build PC with `Internal compiler error #12345: error creating mmap`, use Option B.
+
+**Option B — fallback script (`installer\Install-Hander.bat`)**
+
+1. Make sure the release has `Hander-*-win-x64.zip` attached (the ZIP from `build.bat`).
+2. Open `installer\Install-Hander.bat` once in Notepad and set `REPO` to your repository, e.g. `set "REPO=myname/Hander"`.
+3. Publish that `.bat` and `install.ps1` together (or tell users to download them). Running the BAT fetches the latest release ZIP from the GitHub API, extracts it to `%LOCALAPPDATA%\Programs\Hander`, creates the Desktop + Start Menu shortcuts, writes `Uninstall-Hander.cmd` and registers an entry under HKCU `...\Uninstall\Hander`.
